@@ -28,9 +28,7 @@ public class UrlController {
     public ResponseEntity<?> redirect(@PathVariable("shortUrl") String shortUrl) {
         try {
             String originalUrl = urlService.getOriginalUrlAndIncrementClicks(shortUrl).getOriginalUrl();
-            return ResponseEntity.status(302)
-                    .header("Location", originalUrl)
-                    .build();
+            return ResponseEntity.status(302).header("Location", originalUrl).build();
         } catch (UrlShortnerExceptions e) {
             return ResponseEntity.notFound().build();
         }
